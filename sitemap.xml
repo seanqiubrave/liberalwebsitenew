@@ -96,6 +96,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://liberalmusicschool.com/pages/event</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://liberalmusicschool.com/pages/blog</loc>
     <lastmod>2026-05-18</lastmod>
     <changefreq>weekly</changefreq>
