@@ -934,7 +934,7 @@
     }, { threshold:.05, rootMargin:'0px 0px -10px 0px' });
     document.querySelectorAll('.sr').forEach(el => rvIO.observe(el));
 
-    /* ═══════ VOTING BACKEND CONFIG — fill the 2 YOUR_ values to go live ═══════
+    /* ═══════ VOTING BACKEND CONFIG (live since Dec 5 2026) ═══════
        1. Supabase dashboard → Settings → API Keys → Publishable key
        2. Google Cloud Console → OAuth Client ID (Web). Authorised JS origins:
           https://liberalmusicschool.com and https://www.liberalmusicschool.com
@@ -943,8 +943,8 @@
        Until filled, the page runs in DEMO mode (simulated sign-in, yellow badge). */
     const CFG = {
       SUPABASE_URL:      'https://zcfromaymurqaoayucis.supabase.co',
-      SUPABASE_ANON_KEY: 'sb_publishable_YOUR_KEY',
-      GOOGLE_CLIENT_ID:  'YOUR_ID.apps.googleusercontent.com'
+      SUPABASE_ANON_KEY: 'sb_publishable_pZjVGC4l_9R8_Pvy5_peyw_wRXRVW6i',
+      GOOGLE_CLIENT_ID:  '211539509461-damscq48sd73ff4em1gc7qi9l9kvb4ev.apps.googleusercontent.com'
     };
     const isConfigured = !Object.values(CFG).some(v => v.includes('YOUR_'));
 
