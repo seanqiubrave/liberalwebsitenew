@@ -19,6 +19,7 @@
   <link rel="apple-touch-icon" href="../assets/liberalfavicon.png"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="preconnect" href="https://pub-6cd8c792e8b44bafb9960b840e413bac.r2.dev"/>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 
   <!-- Voting backend: Supabase JS + Google Identity Services -->
@@ -250,11 +251,11 @@
     .vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-bottom:10px}
     .vcard{background:#fff;border-radius:var(--r-l);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh);border:1px solid rgba(221,230,245,.5);transition:transform var(--t) var(--sp),box-shadow var(--t),border-color var(--t)}
     .vcard:hover{transform:translateY(-6px);box-shadow:0 24px 52px var(--or-glow);border-color:rgba(255,102,0,.15)}
-    .vthumb{aspect-ratio:16/10;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;background:linear-gradient(135deg,#FFE9D6,#FFF7F2)}
+    .vthumb{aspect-ratio:1/1;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;background:linear-gradient(135deg,#FFE9D6,#FFF7F2)}
     .vthumb.drum{background:linear-gradient(135deg,#E8E4FF,#D4EDFF)}
     .vph{font-size:46px;line-height:1;opacity:.9}
     .vsoon{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font-family:'Nunito',sans-serif;font-weight:800;font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:var(--body);background:rgba(255,255,255,.85);padding:3px 10px;border-radius:999px;white-space:nowrap}
-    .vimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s var(--sp)}
+    .vimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:transform .4s var(--sp)}
     .vcard:hover .vimg{transform:scale(1.05)}
     .vplay{position:absolute;z-index:2;width:54px;height:54px;border-radius:50%;background:var(--or);box-shadow:var(--or-sh);display:flex;align-items:center;justify-content:center;transition:transform var(--t) var(--sp)}
     .vcard:hover .vplay{transform:scale(1.1)}
@@ -274,7 +275,7 @@
     .vshare{width:36px;height:36px;border-radius:50%;background:#fff;border:2px solid #DDE6F2;display:inline-flex;align-items:center;justify-content:center;color:var(--ink);transition:all var(--t) var(--sp);flex-shrink:0}
     .vshare:hover{border-color:var(--or);color:var(--or);transform:translateY(-2px)}
     .vshare svg{width:15px;height:15px}
-    .vlike-btn{display:inline-flex;align-items:center;gap:7px;background:var(--or-lt);color:var(--or);font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;padding:8px 18px;border-radius:999px;transition:all var(--t) var(--sp)}
+    .vlike-btn{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;background:var(--or-lt);color:var(--or);font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;padding:8px 18px;border-radius:999px;transition:all var(--t) var(--sp)}
     .vlike-btn svg{width:14px;height:14px}
     .vlike-btn:hover{background:var(--or);color:#fff;transform:translateY(-2px)}
     .vlike-btn.liked{background:var(--or);color:#fff;cursor:default}
@@ -364,8 +365,8 @@
     /* Video lightbox */
     .lb-ov{position:fixed;inset:0;z-index:1400;background:rgba(22,25,36,.93);display:none;align-items:center;justify-content:center;flex-direction:column;padding:20px}
     .lb-ov.on{display:flex;animation:mfade .2s var(--ea)}
-    .lb-frame{width:min(1000px,94vw);aspect-ratio:16/9;max-height:72vh;background:#000;border-radius:14px;overflow:hidden}
-    .lb-frame iframe{width:100%;height:100%;border:0;display:block}
+    .lb-frame{max-width:94vw;background:#000;border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center;min-width:240px;min-height:160px}
+    .lb-frame video{display:block;max-width:min(1000px,94vw);max-height:72vh;width:auto;height:auto;background:#000}
     .lb-cap{display:flex;align-items:center;gap:12px;margin-top:16px;background:#fff;border-radius:999px;padding:8px 10px 8px 22px;flex-wrap:wrap;justify-content:center;max-width:94vw}
     .lb-name{font-family:'Nunito',sans-serif;font-weight:900;font-size:16px;color:var(--ink)}
     .lb-sub{font-size:13px;color:var(--muted);font-weight:700}
@@ -472,7 +473,7 @@
       .vmeta{font-size:11.5px;margin-bottom:10px}
       .vlike-row{flex-direction:column;align-items:stretch;gap:8px}
       .vlikes{justify-content:center;font-size:13.5px}
-      .vact{width:100%}.vact .vlike-btn{flex:1;justify-content:center;font-size:13px;padding:8px 10px}
+      .vact{width:100%;gap:6px}.vact .vlike-btn{flex:1;justify-content:center;font-size:12.5px;padding:8px 6px;gap:5px}
       .vshare{width:34px;height:34px}
       .rcard{padding:24px 18px 22px}
       .sched-row{flex-wrap:wrap;gap:3px 8px;padding:12px 14px}
@@ -897,7 +898,7 @@
   <!-- VIDEO LIGHTBOX -->
   <div class="lb-ov" id="lightbox" role="dialog" aria-modal="true" aria-label="Performance video">
     <button class="lb-x" id="lbX" aria-label="Close" type="button">✕</button>
-    <div class="lb-frame"><iframe id="lbFrame" src="" title="Performance video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+    <div class="lb-frame"><video id="lbVideo" controls playsinline preload="metadata" controlslist="nodownload"></video></div>
     <div class="lb-cap">
       <span class="lb-name" id="lbName"></span>
       <span class="lb-sub" id="lbSub"></span>
@@ -947,6 +948,14 @@
     };
     const isConfigured = !Object.values(CFG).some(v => v.includes('YOUR_'));
 
+    /* ═══════ VIDEO HOSTING ═══════
+       Videos are the compressed 720p MP4s (P01.mp4, D07.mp4 …) uploaded to a public Cloudflare R2 bucket.
+       Set VIDEO_BASE to the bucket's public URL WITH a trailing slash, e.g. 'https://pub-xxxx.r2.dev/'.
+       While it is '' the cards show the poster and tapping says the video is being uploaded.
+       Posters (small WebP stills) live in the repo: assets/competition/p01.webp … (lowercase). */
+    const VIDEO_BASE  = 'https://pub-6cd8c792e8b44bafb9960b840e413bac.r2.dev/';
+    const POSTER_BASE = '../assets/competition/';
+
     /* ═══════ Categories ═══════ */
     const INST = { piano:{label:'Piano', ico:'🎹'}, drum:{label:'Drum', ico:'🥁'} };
     const AGES = {
@@ -960,157 +969,157 @@
     Object.keys(INST).forEach(i => Object.keys(AGES).forEach(a => GROUPS.push({ key:i+'_'+a, inst:i, age:a })));
 
     /* ═══════ Entries ═══════
-       [entryNo, instrument, ageGroup, studentName, piece, youtubeId]
+       [entryNo, instrument, ageGroup, studentName, piece, hasVideo]
        ageGroup: little | young | rising | grand   ('tbc' until the school confirms each student's age)
-       youtubeId: the part after watch?v= or /shorts/ — leave '' until the video is uploaded (card shows "Video coming soon").
+       hasVideo: 1 once <entryNo>.mp4 is in the R2 bucket and <entryno>.webp is in assets/competition/ (0 = "Video coming soon").
        Entries with an empty studentName are NOT shown (file still needs a name).
        Every entryNo here must also exist in the Supabase `entries` table (competition-supabase-setup.sql). */
     const RAW = [
-      ["D01", "drum", "tbc", "Noah", "APT", ""],
-      ["D02", "drum", "tbc", "Brandon Chay", "红日", ""],
-      ["D03", "drum", "tbc", "Dr. Henry", "Tennessee Whiskey", ""],
-      ["D04", "drum", "tbc", "Wang Ying Han", "Dancing in the Moonlight", ""],
-      ["D05", "drum", "tbc", "Oscar Nilsson", "Zombie Rap", ""],
-      ["D06", "drum", "tbc", "Teng Yu Kang", "不再犹豫", ""],
-      ["D07", "drum", "tbc", "Nathaniel Cheng", "Sir Duke", ""],
-      ["D08", "drum", "tbc", "Vinoshini", "Blue X Until I Found You", ""],
-      ["D09", "drum", "tbc", "Reeann", "菊花台", ""],
-      ["D10", "drum", "tbc", "Ian Zhang Xufan", "Under The Bridge", ""],
-      ["D11", "drum", "tbc", "Shengkai", "Sweet Child Old Mine", ""],
-      ["D12", "drum", "tbc", "Minn Moe Thauk", "Boulevard Of Broken Dreams", ""],
-      ["D13", "drum", "tbc", "George Ma", "Can't Get Enough", ""],
-      ["D14", "drum", "tbc", "Wu XiaoKai", "Billie Jean", ""],
-      ["D15", "drum", "tbc", "Rayjun", "Uptown Funk", ""],
-      ["D16", "drum", "tbc", "Kerwin", "Are You Gonna Go My Way", ""],
-      ["D17", "drum", "tbc", "Yu En", "Are You Gonna Go My Way", ""],
-      ["D18", "drum", "tbc", "Jotham Wong", "Keep Yourself Alive", ""],
-      ["D19", "drum", "tbc", "Solomon", "The Weight", ""],
-      ["D20", "drum", "tbc", "Roy Wang", "Maiden Voyave", ""],
-      ["D21", "drum", "tbc", "Jasper", "You Know I’m No Good", ""],
-      ["D22", "drum", "tbc", "Alex", "Smells Like Teen Spirits", ""],
-      ["D23", "drum", "tbc", "Aaron Moulik", "Ik Junonoon", ""],
-      ["D24", "drum", "tbc", "Xi Zhe", "I Want To Break Free", ""],
-      ["D25", "drum", "tbc", "Terrence Kuo", "Dutch Flowerz", ""],
-      ["D26", "drum", "tbc", "Enzo", "Ready To Rock", ""],
-      ["D27", "drum", "tbc", "Nathan", "How Deep Is Your Love", ""],
-      ["D28", "drum", "tbc", "Owen", "Private Life", ""],
-      ["D29", "drum", "tbc", "Reilly", "Fallin", ""],
-      ["D30", "drum", "tbc", "Kang De", "You really Got Me", ""],
-      ["D31", "drum", "tbc", "Xavier Ho", "Musicology", ""],
-      ["D32", "drum", "tbc", "Evan Ho", "Uptown Funk", ""],
-      ["D33", "drum", "tbc", "Lucas Tay", "Knock On Wood", ""],
-      ["D34", "drum", "tbc", "Song Ji", "Passionfruit", ""],
-      ["D35", "drum", "tbc", "Hogan Seow", "I’ve Never Loved A Man Like I Love You", ""],
-      ["D36", "drum", "tbc", "Kalyani", "Billie Jean", ""],
-      ["D37", "drum", "tbc", "Jorge", "Just Kissed My Baby", ""],
-      ["D38", "drum", "tbc", "Jeremiah Eng", "What Is Hip", ""],
-      ["D39", "drum", "tbc", "Clement", "Ziqqy Stardust", ""],
-      ["D40", "drum", "tbc", "Kshriya", "Come Together", ""],
-      ["D41", "drum", "tbc", "Evan Loh", "Ain’t No Mountain High", ""],
-      ["D42", "drum", "tbc", "Edin Reza", "It’s My Life", ""],
-      ["D43", "drum", "tbc", "Rushvin", "I want to break free", ""],
-      ["D44", "drum", "tbc", "Ler Yee", "Classic Rock", ""],
-      ["D45", "drum", "tbc", "Kiefer", "Fallin", ""],
-      ["P01", "piano", "tbc", "Raphael Nah", "", ""],
-      ["P02", "piano", "tbc", "Yi Kai", "", ""],
-      ["P03", "piano", "tbc", "Naila", "", ""],
-      ["P04", "piano", "tbc", "Yi Ze", "", ""],
-      ["P05", "piano", "tbc", "Colin Koh", "", ""],
-      ["P06", "piano", "tbc", "Naura", "", ""],
-      ["P07", "piano", "tbc", "Hannah Thian", "", ""],
-      ["P08", "piano", "tbc", "Shuo Heng", "", ""],
-      ["P09", "piano", "tbc", "Ella Lim", "", ""],
-      ["P10", "piano", "tbc", "Katrielle Wong", "", ""],
-      ["P11", "piano", "tbc", "Martin Ho", "", ""],
-      ["P12", "piano", "tbc", "Haley Lim", "", ""],
-      ["P13", "piano", "tbc", "Ayda Soo", "", ""],
-      ["P14", "piano", "tbc", "En Ting", "", ""],
-      ["P15", "piano", "tbc", "Chang Ze", "", ""],
-      ["P16", "piano", "tbc", "Yu Xuan", "", ""],
-      ["P17", "piano", "tbc", "Jayden Lam", "", ""],
-      ["P18", "piano", "tbc", "Lim Jun De", "", ""],
-      ["P19", "piano", "tbc", "Chamuel Nah", "", ""],
-      ["P20", "piano", "tbc", "Isabel Liew", "", ""],
-      ["P21", "piano", "tbc", "Bang Zheng", "", ""],
-      ["P22", "piano", "tbc", "Aurora", "", ""],
-      ["P23", "piano", "tbc", "Jasper Siew", "", ""],
-      ["P24", "piano", "tbc", "Ya Wen", "", ""],
-      ["P25", "piano", "tbc", "Jolene Xu", "", ""],
-      ["P26", "piano", "tbc", "Chloe Yee", "", ""],
-      ["P27", "piano", "tbc", "Kyriella Lee", "", ""],
-      ["P28", "piano", "tbc", "Orlando", "", ""],
-      ["P29", "piano", "tbc", "Hou Yu", "", ""],
-      ["P30", "piano", "tbc", "Camby", "", ""],
-      ["P31", "piano", "tbc", "Angela", "", ""],
-      ["P32", "piano", "tbc", "Parris", "", ""],
-      ["P33", "piano", "tbc", "Aelia", "", ""],
-      ["P34", "piano", "tbc", "Katrina", "", ""],
-      ["P35", "piano", "tbc", "Sarah", "", ""],
-      ["P36", "piano", "tbc", "Marverick", "", ""],
-      ["P37", "piano", "tbc", "Leo", "", ""],
-      ["P38", "piano", "tbc", "Emery", "", ""],
-      ["P39", "piano", "tbc", "Vienna", "", ""],
-      ["P40", "piano", "tbc", "Cheng Feng", "", ""],
-      ["P41", "piano", "tbc", "Yike", "", ""],
-      ["P42", "piano", "tbc", "Evan", "", ""],
-      ["P43", "piano", "tbc", "Coco", "", ""],
-      ["P44", "piano", "tbc", "Ruoning", "", ""],
-      ["P45", "piano", "tbc", "Valencia", "", ""],
-      ["P46", "piano", "tbc", "Tian Mei", "", ""],
-      ["P47", "piano", "tbc", "Elon", "", ""],
-      ["P48", "piano", "tbc", "Xuan He", "", ""],
-      ["P49", "piano", "tbc", "Hannalyn", "", ""],
-      ["P50", "piano", "tbc", "Gekki", "", ""],
-      ["P51", "piano", "tbc", "Ensely", "", ""],
-      ["P52", "piano", "tbc", "Luke", "", ""],
-      ["P53", "piano", "tbc", "Ethan", "", ""],
-      ["P54", "piano", "tbc", "Judy", "", ""],
-      ["P55", "piano", "tbc", "Clyden Goh", "Winter", ""],
-      ["P56", "piano", "tbc", "Wong Wan Xin", "My Grandfather's Clock", ""],
-      ["P57", "piano", "tbc", "Phoebe Hiew", "Melody in F", ""],
-      ["P58", "piano", "tbc", "Yenjay Goh", "Berry's Smoothie", ""],
-      ["P59", "piano", "tbc", "", "", ""],
-      ["P60", "piano", "tbc", "", "", ""],
-      ["P61", "piano", "tbc", "", "", ""],
-      ["P62", "piano", "tbc", "", "", ""],
-      ["P63", "piano", "tbc", "", "", ""],
-      ["P64", "piano", "tbc", "", "", ""],
-      ["P65", "piano", "tbc", "", "", ""],
-      ["P66", "piano", "tbc", "", "", ""],
-      ["P67", "piano", "tbc", "", "", ""],
-      ["P68", "piano", "tbc", "", "", ""],
-      ["P69", "piano", "tbc", "", "", ""],
-      ["P70", "piano", "tbc", "", "", ""],
-      ["P71", "piano", "tbc", "", "", ""],
-      ["P72", "piano", "tbc", "", "", ""],
-      ["P73", "piano", "tbc", "", "", ""],
-      ["P74", "piano", "tbc", "", "", ""],
-      ["P75", "piano", "tbc", "", "", ""],
-      ["P76", "piano", "tbc", "", "", ""],
-      ["P77", "piano", "tbc", "", "", ""],
-      ["P78", "piano", "tbc", "", "", ""],
-      ["P79", "piano", "tbc", "", "", ""],
-      ["P80", "piano", "tbc", "", "", ""],
-      ["P81", "piano", "tbc", "", "", ""],
-      ["P82", "piano", "tbc", "", "", ""],
-      ["P83", "piano", "tbc", "", "", ""],
-      ["P84", "piano", "tbc", "", "", ""],
-      ["P85", "piano", "tbc", "", "", ""],
-      ["P86", "piano", "tbc", "", "", ""],
-      ["P87", "piano", "tbc", "", "", ""],
-      ["P88", "piano", "tbc", "", "", ""],
-      ["P89", "piano", "tbc", "", "", ""],
-      ["P90", "piano", "tbc", "", "", ""],
-      ["P91", "piano", "tbc", "", "", ""],
-      ["P92", "piano", "tbc", "", "", ""],
-      ["P93", "piano", "tbc", "", "", ""],
-      ["P94", "piano", "tbc", "", "", ""],
-      ["P95", "piano", "tbc", "", "", ""],
-      ["P96", "piano", "tbc", "", "", ""],
-      ["P97", "piano", "tbc", "", "", ""],
-      ["P98", "piano", "tbc", "", "", ""]
+      ["D01", "drum", "tbc", "Noah", "APT", 1],
+      ["D02", "drum", "tbc", "Brandon Chay", "红日", 1],
+      ["D03", "drum", "tbc", "Dr. Henry", "Tennessee Whiskey", 1],
+      ["D04", "drum", "tbc", "Wang Ying Han", "Dancing in the Moonlight", 1],
+      ["D05", "drum", "tbc", "Oscar Nilsson", "Zombie Rap", 1],
+      ["D06", "drum", "tbc", "Teng Yu Kang", "不再犹豫", 1],
+      ["D07", "drum", "tbc", "Nathaniel Cheng", "Sir Duke", 1],
+      ["D08", "drum", "tbc", "Vinoshini", "Blue X Until I Found You", 1],
+      ["D09", "drum", "tbc", "Reeann", "菊花台", 1],
+      ["D10", "drum", "tbc", "Ian Zhang Xufan", "Under The Bridge", 1],
+      ["D11", "drum", "tbc", "Shengkai", "Sweet Child Old Mine", 1],
+      ["D12", "drum", "tbc", "Minn Moe Thauk", "Boulevard Of Broken Dreams", 1],
+      ["D13", "drum", "tbc", "George Ma", "Can't Get Enough", 1],
+      ["D14", "drum", "tbc", "Wu XiaoKai", "Billie Jean", 1],
+      ["D15", "drum", "tbc", "Rayjun", "Uptown Funk", 1],
+      ["D16", "drum", "tbc", "Kerwin", "Are You Gonna Go My Way", 1],
+      ["D17", "drum", "tbc", "Yu En", "Are You Gonna Go My Way", 1],
+      ["D18", "drum", "tbc", "Jotham Wong", "Keep Yourself Alive", 1],
+      ["D19", "drum", "tbc", "Solomon", "The Weight", 1],
+      ["D20", "drum", "tbc", "Roy Wang", "Maiden Voyave", 1],
+      ["D21", "drum", "tbc", "Jasper", "You Know I’m No Good", 1],
+      ["D22", "drum", "tbc", "Alex", "Smells Like Teen Spirits", 1],
+      ["D23", "drum", "tbc", "Aaron Moulik", "Ik Junonoon", 1],
+      ["D24", "drum", "tbc", "Xi Zhe", "I Want To Break Free", 1],
+      ["D25", "drum", "tbc", "Terrence Kuo", "Dutch Flowerz", 1],
+      ["D26", "drum", "tbc", "Enzo", "Ready To Rock", 1],
+      ["D27", "drum", "tbc", "Nathan", "How Deep Is Your Love", 1],
+      ["D28", "drum", "tbc", "Owen", "Private Life", 1],
+      ["D29", "drum", "tbc", "Reilly", "Fallin", 1],
+      ["D30", "drum", "tbc", "Kang De", "You really Got Me", 1],
+      ["D31", "drum", "tbc", "Xavier Ho", "Musicology", 1],
+      ["D32", "drum", "tbc", "Evan Ho", "Uptown Funk", 1],
+      ["D33", "drum", "tbc", "Lucas Tay", "Knock On Wood", 1],
+      ["D34", "drum", "tbc", "Song Ji", "Passionfruit", 1],
+      ["D35", "drum", "tbc", "Hogan Seow", "I’ve Never Loved A Man Like I Love You", 1],
+      ["D36", "drum", "tbc", "Kalyani", "Billie Jean", 1],
+      ["D37", "drum", "tbc", "Jorge", "Just Kissed My Baby", 1],
+      ["D38", "drum", "tbc", "Jeremiah Eng", "What Is Hip", 1],
+      ["D39", "drum", "tbc", "Clement", "Ziqqy Stardust", 1],
+      ["D40", "drum", "tbc", "Kshriya", "Come Together", 1],
+      ["D41", "drum", "tbc", "Evan Loh", "Ain’t No Mountain High", 1],
+      ["D42", "drum", "tbc", "Edin Reza", "It’s My Life", 1],
+      ["D43", "drum", "tbc", "Rushvin", "I want to break free", 1],
+      ["D44", "drum", "tbc", "Ler Yee", "Classic Rock", 1],
+      ["D45", "drum", "tbc", "Kiefer", "Fallin", 1],
+      ["P01", "piano", "tbc", "Raphael Nah", "", 1],
+      ["P02", "piano", "tbc", "Yi Kai", "", 1],
+      ["P03", "piano", "tbc", "Naila", "", 1],
+      ["P04", "piano", "tbc", "Yi Ze", "", 1],
+      ["P05", "piano", "tbc", "Colin Koh", "", 1],
+      ["P06", "piano", "tbc", "Naura", "", 1],
+      ["P07", "piano", "tbc", "Hannah Thian", "", 1],
+      ["P08", "piano", "tbc", "Shuo Heng", "", 1],
+      ["P09", "piano", "tbc", "Ella Lim", "", 1],
+      ["P10", "piano", "tbc", "Katrielle Wong", "", 1],
+      ["P11", "piano", "tbc", "Martin Ho", "", 1],
+      ["P12", "piano", "tbc", "Haley Lim", "", 1],
+      ["P13", "piano", "tbc", "Ayda Soo", "", 1],
+      ["P14", "piano", "tbc", "En Ting", "", 1],
+      ["P15", "piano", "tbc", "Chang Ze", "", 1],
+      ["P16", "piano", "tbc", "Yu Xuan", "", 1],
+      ["P17", "piano", "tbc", "Jayden Lam", "", 1],
+      ["P18", "piano", "tbc", "Lim Jun De", "", 1],
+      ["P19", "piano", "tbc", "Chamuel Nah", "", 1],
+      ["P20", "piano", "tbc", "Isabel Liew", "", 1],
+      ["P21", "piano", "tbc", "Bang Zheng", "", 1],
+      ["P22", "piano", "tbc", "Aurora", "", 1],
+      ["P23", "piano", "tbc", "Jasper Siew", "", 1],
+      ["P24", "piano", "tbc", "Ya Wen", "", 1],
+      ["P25", "piano", "tbc", "Jolene Xu", "", 1],
+      ["P26", "piano", "tbc", "Chloe Yee", "", 1],
+      ["P27", "piano", "tbc", "Kyriella Lee", "", 1],
+      ["P28", "piano", "tbc", "Orlando", "", 1],
+      ["P29", "piano", "tbc", "Hou Yu", "", 1],
+      ["P30", "piano", "tbc", "Camby", "", 1],
+      ["P31", "piano", "tbc", "Angela", "", 1],
+      ["P32", "piano", "tbc", "Parris", "", 1],
+      ["P33", "piano", "tbc", "Aelia", "", 1],
+      ["P34", "piano", "tbc", "Katrina", "", 1],
+      ["P35", "piano", "tbc", "Sarah", "", 1],
+      ["P36", "piano", "tbc", "Marverick", "", 1],
+      ["P37", "piano", "tbc", "Leo", "", 1],
+      ["P38", "piano", "tbc", "Emery", "", 1],
+      ["P39", "piano", "tbc", "Vienna", "", 1],
+      ["P40", "piano", "tbc", "Cheng Feng", "", 1],
+      ["P41", "piano", "tbc", "Yike", "", 1],
+      ["P42", "piano", "tbc", "Evan", "", 1],
+      ["P43", "piano", "tbc", "Coco", "", 1],
+      ["P44", "piano", "tbc", "Ruoning", "", 1],
+      ["P45", "piano", "tbc", "Valencia", "", 1],
+      ["P46", "piano", "tbc", "Tian Mei", "", 1],
+      ["P47", "piano", "tbc", "Elon", "", 1],
+      ["P48", "piano", "tbc", "Xuan He", "", 1],
+      ["P49", "piano", "tbc", "Hannalyn", "", 1],
+      ["P50", "piano", "tbc", "Gekki", "", 1],
+      ["P51", "piano", "tbc", "Ensely", "", 1],
+      ["P52", "piano", "tbc", "Luke", "", 1],
+      ["P53", "piano", "tbc", "Ethan", "", 1],
+      ["P54", "piano", "tbc", "Judy", "", 1],
+      ["P55", "piano", "tbc", "Clyden Goh", "Winter", 1],
+      ["P56", "piano", "tbc", "Wong Wan Xin", "My Grandfather's Clock", 1],
+      ["P57", "piano", "tbc", "Phoebe Hiew", "Melody in F", 1],
+      ["P58", "piano", "tbc", "Yenjay Goh", "Berry's Smoothie", 1],
+      ["P59", "piano", "tbc", "", "", 0],
+      ["P60", "piano", "tbc", "", "", 0],
+      ["P61", "piano", "tbc", "", "", 0],
+      ["P62", "piano", "tbc", "", "", 0],
+      ["P63", "piano", "tbc", "", "", 0],
+      ["P64", "piano", "tbc", "", "", 0],
+      ["P65", "piano", "tbc", "", "", 0],
+      ["P66", "piano", "tbc", "", "", 0],
+      ["P67", "piano", "tbc", "", "", 0],
+      ["P68", "piano", "tbc", "", "", 0],
+      ["P69", "piano", "tbc", "", "", 0],
+      ["P70", "piano", "tbc", "", "", 0],
+      ["P71", "piano", "tbc", "", "", 0],
+      ["P72", "piano", "tbc", "", "", 0],
+      ["P73", "piano", "tbc", "", "", 0],
+      ["P74", "piano", "tbc", "", "", 0],
+      ["P75", "piano", "tbc", "", "", 0],
+      ["P76", "piano", "tbc", "", "", 0],
+      ["P77", "piano", "tbc", "", "", 0],
+      ["P78", "piano", "tbc", "", "", 0],
+      ["P79", "piano", "tbc", "", "", 0],
+      ["P80", "piano", "tbc", "", "", 0],
+      ["P81", "piano", "tbc", "", "", 0],
+      ["P82", "piano", "tbc", "", "", 0],
+      ["P83", "piano", "tbc", "", "", 0],
+      ["P84", "piano", "tbc", "", "", 0],
+      ["P85", "piano", "tbc", "", "", 1],
+      ["P86", "piano", "tbc", "", "", 1],
+      ["P87", "piano", "tbc", "", "", 1],
+      ["P88", "piano", "tbc", "", "", 1],
+      ["P89", "piano", "tbc", "", "", 1],
+      ["P90", "piano", "tbc", "", "", 1],
+      ["P91", "piano", "tbc", "", "", 1],
+      ["P92", "piano", "tbc", "", "", 1],
+      ["P93", "piano", "tbc", "", "", 1],
+      ["P94", "piano", "tbc", "", "", 1],
+      ["P95", "piano", "tbc", "", "", 1],
+      ["P96", "piano", "tbc", "", "", 1],
+      ["P97", "piano", "tbc", "", "", 1],
+      ["P98", "piano", "tbc", "", "", 1]
     ];
-    const ENTRIES = RAW.filter(r => r[3]).map(r => ({ no:r[0], inst:r[1], age:r[2] || 'tbc', name:r[3], piece:r[4] || '', yt:r[5] || '', total:0 }));
+    const ENTRIES = RAW.filter(r => r[3]).map(r => ({ no:r[0], inst:r[1], age:r[2] || 'tbc', name:r[3], piece:r[4] || '', v:!!r[5], total:0 }));
     ENTRIES.forEach(e => { e.cat = e.inst + '_' + e.age; });
 
     const state = { signedIn:false, userName:'', userEmail:'', likedToday:new Set(), inst:'all', age:'all', sort:'entry', search:'', DAILY_MAX:20 };
@@ -1190,8 +1199,8 @@
         (liked ? SVG_H + ' Voted today' : (lock ? lock : SVG_HO + ' Vote')) + '</button>';
     }
     function cardHTML(e, ranks){
-      const thumb = e.yt
-        ? '<img class="vimg" src="https://i.ytimg.com/vi/' + esc(e.yt) + '/hqdefault.jpg" alt="' + esc(e.name) + ' performing ' + esc(e.piece || INST[e.inst].label) + '" loading="lazy" onerror="this.remove()"/>' +
+      const thumb = e.v
+        ? '<img class="vimg" src="' + POSTER_BASE + e.no.toLowerCase() + '.webp" alt="' + esc(e.name) + ' performing ' + esc(e.piece || INST[e.inst].label) + '" loading="lazy" onerror="this.remove()"/>' +
           '<span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span>'
         : '<span class="vsoon">Video coming soon</span>';
       return '<article class="vcard" id="e-' + e.no + '" data-no="' + e.no + '">' +
@@ -1311,9 +1320,12 @@
     const lbOv = $('lightbox'); let lbCur = null;
     function openLightbox(no){
       const en = byNo(no); if (!en) return;
-      if (!en.yt){ toast('This video is being uploaded — please check back soon.'); return; }
+      if (!en.v || !VIDEO_BASE){ toast('This video is being uploaded — please check back soon.'); return; }
       lbCur = no;
-      $('lbFrame').src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(en.yt) + '?autoplay=1&rel=0&playsinline=1';
+      const vid = $('lbVideo');
+      vid.poster = POSTER_BASE + no.toLowerCase() + '.webp';
+      vid.src = VIDEO_BASE + no + '.mp4';
+      vid.play().catch(() => {});   /* autoplay may be blocked — the controls are visible */
       $('lbName').textContent = en.name;
       $('lbSub').textContent = '#' + en.no + (en.piece ? ' · ' + en.piece : '');
       syncLbLike(); lbOv.classList.add('on');
@@ -1327,7 +1339,10 @@
       else b.innerHTML = SVG_HO.replace('<svg', '<svg width="14" height="14"') + ' Vote';
       b.style.opacity = b.disabled ? '.65' : '1';
     }
-    function closeLightbox(){ lbOv.classList.remove('on'); $('lbFrame').src = ''; lbCur = null; }   /* clearing src stops playback */
+    function closeLightbox(){
+      lbOv.classList.remove('on'); lbCur = null;
+      const vid = $('lbVideo'); vid.pause(); vid.removeAttribute('src'); vid.removeAttribute('poster'); vid.load();   /* stop playback + download */
+    }
     $('lbX').addEventListener('click', closeLightbox);
     lbOv.addEventListener('click', e => { if (e.target === lbOv) closeLightbox(); });
     $('lbLike').addEventListener('click', async () => { if (!lbCur) return; await vote(lbCur); syncLbLike(); });
