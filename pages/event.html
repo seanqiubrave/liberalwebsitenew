@@ -183,6 +183,20 @@
     .sec-head h2{font-size:clamp(2rem,3.8vw,3rem);margin-bottom:12px}
     .sec-head p{font-size:18px;max-width:600px;margin:0 auto}
 
+    /* Big instrument cards under the title */
+    .page-hero{padding:56px 0 64px}
+    .hero-headline{margin-bottom:34px}
+    .inst-big{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;max-width:900px;margin:0 auto}
+    .ibig{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border-radius:var(--r-xl);box-shadow:var(--sh-l);border:2px solid transparent;border-top:6px solid var(--or);padding:38px 24px 32px;text-align:center;transition:transform var(--t) var(--sp),box-shadow var(--t),border-color var(--t)}
+    .ibig.drum{border-top-color:#98a3f8}
+    .ibig:hover,.ibig:focus-visible{transform:translateY(-8px);box-shadow:0 28px 60px var(--or-glow);outline:none}
+    .ibig-ico{font-size:92px;line-height:1;margin-bottom:8px}
+    .ibig-name{font-family:'Nunito',sans-serif;font-weight:900;font-size:clamp(2rem,4vw,2.8rem);color:var(--ink);line-height:1.1}
+    .ibig-n{font-size:17px;font-weight:600;color:var(--body)}
+    .ibig-n b{color:var(--or);font-family:'Nunito',sans-serif;font-weight:900}
+    .ibig-go{margin-top:14px;background:var(--or);color:#fff;font-family:'Nunito',sans-serif;font-weight:800;font-size:17px;padding:12px 30px;border-radius:999px;box-shadow:var(--or-sh);transition:background var(--t),transform var(--t) var(--sp)}
+    .ibig:hover .ibig-go{background:var(--or-dk);transform:scale(1.04)}
+
     /* How to vote — 5 steps */
     .how{background:var(--w);padding:90px 0}
     .how-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
@@ -441,7 +455,13 @@
     }
     @media(max-width:540px){
       .W{padding:0 18px}
-      .page-hero{padding:40px 0 48px}
+      .page-hero{padding:34px 0 40px}
+      .hero-headline{margin-bottom:22px}
+      .inst-big{gap:12px}
+      .ibig{padding:22px 10px 20px;border-radius:var(--r-l)}
+      .ibig-ico{font-size:58px;margin-bottom:2px}
+      .ibig-n{font-size:13.5px}
+      .ibig-go{font-size:14px;padding:9px 16px;margin-top:10px}
       .hero-tagline{font-size:11.5px;letter-spacing:2.5px}
       .hero-lead{font-size:16.5px}
       .hchip{font-size:13px;padding:7px 14px}
@@ -554,78 +574,23 @@
 
   <main style="padding-top:108px">
 
-    <!-- ── HERO ── -->
+    <!-- ── HERO: title + instrument cards (simplified Dec 7 2026) ── -->
     <section class="page-hero">
       <div class="W">
-        <div class="breadcrumb sr">
-          <a href="../index">Home</a>
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-          <a href="blog">Blog</a>
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-          <span style="color:var(--or);font-weight:700">Competition</span>
-        </div>
-        <span class="pill-tag pt-or sr d1" id="heroPill">Voting Starts 7 December</span>
-        <h1 class="hero-headline sr d2">Online Music Video <span class="kw">Competition</span></h1>
-        <p class="hero-tagline sr d2">Play <i>•</i> Record <i>•</i> Perform <i>•</i> Shine</p>
-        <p class="hero-lead sr d3">Our Piano and Drum students have recorded their best performances. Watch them shine, then cheer them on — every vote builds a young musician's confidence.</p>
-        <div class="hero-chips sr d3">
-          <span class="hchip">Voting <b>7 Dec 2026 – 7 Jan 2027</b></span>
-          <span class="hchip">Up to <b>20 votes</b> a day</span>
-          <span class="hchip">Results <b>14 Jan 2027</b></span>
-        </div>
-        <div class="hero-btns sr d4">
-          <a href="#vote-gallery" class="btn btn-cta btn-lg" id="heroCta">✦ Watch &amp; Vote</a>
-          <a href="#how" class="btn btn-outline">How to Vote</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ── HOW TO VOTE ── -->
-    <section class="how" id="how" style="scroll-margin-top:110px">
-      <div class="W">
-        <div class="sec-head sr">
-          <span class="pill-tag pt-lv">How to Vote</span>
-          <h2>Five Easy Steps</h2>
-          <p>Parents, family and friends are all welcome to support our young musicians.</p>
-        </div>
-        <div class="how-grid">
-          <div class="how-card sr d1"><span class="how-num">1</span>
-            <div class="how-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
-            <h3>Open this page</h3><p>Use the voting link shared by your teacher.</p></div>
-          <div class="how-card sr d2"><span class="how-num">2</span>
-            <div class="how-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
-            <h3>Sign in with Google</h3><p>It is free and takes five seconds.</p></div>
-          <div class="how-card sr d3"><span class="how-num">3</span>
-            <div class="how-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="M10 8.5v5l4.5-2.5z" fill="currentColor"/><line x1="8" y1="21" x2="16" y2="21"/></svg></div>
-            <h3>Find a performance</h3><p>Search for your child or browse by category.</p></div>
-          <div class="how-card sr d4"><span class="how-num">4</span>
-            <div class="how-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
-            <h3>Tap the heart</h3><p>One vote per video, per day.</p></div>
-          <div class="how-card sr d5"><span class="how-num">5</span>
-            <div class="how-ico" style="font-family:'Nunito',sans-serif;font-weight:900;font-size:24px">20</div>
-            <h3>Vote for up to 20</h3><p>Twenty videos every single day.</p></div>
-        </div>
-        <p class="how-note sr">Come back and vote again <b>every day until 7 January 2027</b> — your daily votes reset at midnight (Singapore Time).</p>
-      </div>
-    </section>
-
-    <!-- ── CATEGORIES ── -->
-    <section class="cats">
-      <div class="W">
-        <div class="sec-head sr">
-          <span class="pill-tag pt-tl">Categories</span>
-          <h2>Two Instruments, Four Age Groups</h2>
-          <p>Each instrument is judged separately within its own age category.</p>
-        </div>
-        <div class="inst-row sr">
-          <div class="inst-card"><span>🎹</span> Piano</div>
-          <div class="inst-card"><span>🥁</span> Drum</div>
-        </div>
-        <div class="age-grid">
-          <div class="age-card sr d1"><div class="age-ico">🎵</div><h3>Little Musicians</h3><p>Ages 3 – 6</p></div>
-          <div class="age-card sr d2"><div class="age-ico">⭐</div><h3>Young Virtuosos</h3><p>Ages 7 – 12</p></div>
-          <div class="age-card sr d3"><div class="age-ico">🎤</div><h3>Rising Artists</h3><p>Ages 13 – 20</p></div>
-          <div class="age-card sr d4"><div class="age-ico">🏆</div><h3>Grand Artists</h3><p>Ages 21 &amp; above</p></div>
+        <h1 class="hero-headline sr">Online Music Video <span class="kw">Competition</span></h1>
+        <div class="inst-big sr d1" id="instBig">
+          <button type="button" class="ibig" data-inst="piano" aria-label="Watch and vote for Piano performances">
+            <span class="ibig-ico" aria-hidden="true">🎹</span>
+            <span class="ibig-name">Piano</span>
+            <span class="ibig-n"><b id="nPiano">0</b> performances</span>
+            <span class="ibig-go">Watch &amp; Vote →</span>
+          </button>
+          <button type="button" class="ibig drum" data-inst="drum" aria-label="Watch and vote for Drum performances">
+            <span class="ibig-ico" aria-hidden="true">🥁</span>
+            <span class="ibig-name">Drum</span>
+            <span class="ibig-n"><b id="nDrum">0</b> performances</span>
+            <span class="ibig-go">Watch &amp; Vote →</span>
+          </button>
         </div>
       </div>
     </section>
@@ -688,6 +653,35 @@
         </div>
         <div class="lb-grid" id="lbList"><!-- rendered by JS --></div>
         <p class="lb-note">Final results are announced on 14 January 2027 after all votes are verified.</p>
+      </div>
+    </section>
+
+    <!-- ── HOW TO VOTE ── -->
+    <section class="how" id="how" style="scroll-margin-top:110px">
+      <div class="W">
+        <div class="sec-head sr">
+          <span class="pill-tag pt-lv">How to Vote</span>
+          <h2>Five Easy Steps</h2>
+          <p>Parents, family and friends are all welcome to support our young musicians.</p>
+        </div>
+        <div class="how-grid">
+          <div class="how-card sr d1"><span class="how-num">1</span>
+            <div class="how-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
+            <h3>Open this page</h3><p>Use the voting link shared by your teacher.</p></div>
+          <div class="how-card sr d2"><span class="how-num">2</span>
+            <div class="how-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+            <h3>Sign in with Google</h3><p>It is free and takes five seconds.</p></div>
+          <div class="how-card sr d3"><span class="how-num">3</span>
+            <div class="how-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="M10 8.5v5l4.5-2.5z" fill="currentColor"/><line x1="8" y1="21" x2="16" y2="21"/></svg></div>
+            <h3>Find a performance</h3><p>Search for your child or browse by category.</p></div>
+          <div class="how-card sr d4"><span class="how-num">4</span>
+            <div class="how-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+            <h3>Tap the heart</h3><p>One vote per video, per day.</p></div>
+          <div class="how-card sr d5"><span class="how-num">5</span>
+            <div class="how-ico" style="font-family:'Nunito',sans-serif;font-weight:900;font-size:24px">20</div>
+            <h3>Vote for up to 20</h3><p>Twenty videos every single day.</p></div>
+        </div>
+        <p class="how-note sr">Come back and vote again <b>every day until 7 January 2027</b> — your daily votes reset at midnight (Singapore Time).</p>
       </div>
     </section>
 
@@ -1165,9 +1159,9 @@
       dot.style.background = p === 'open' ? '#3DBF6E' : (p === 'pre' ? '#F0B429' : '#B9BFCB');
       if (p !== lastPhase){
         lastPhase = p;
-        $('heroPill').textContent = p === 'pre' ? 'Voting Starts 7 December' : (p === 'open' ? 'Voting Is Live' : 'Thank You for Voting');
         const cta = p === 'pre' ? '✦ See the Performances' : (p === 'open' ? '✦ Watch & Vote' : '✦ Watch the Performances');
-        $('heroCta').textContent = cta; $('mobCta').textContent = cta;
+$('mobCta').textContent = cta;
+        document.querySelectorAll('.ibig-go').forEach(el => { el.textContent = (p === 'open' ? 'Watch & Vote' : 'Watch') + ' →'; });
         document.querySelectorAll('#schedList .sched-row').forEach(r => {
           const k = r.dataset.key, t = r.querySelector('[data-tag]');
           let cls = 'sched-tag st-next', txt = (k === 'open' ? 'Up next' : 'Upcoming'), live = false;
@@ -1402,6 +1396,17 @@
       });
     }
     bindTabs('instTabs', 'inst', 'inst'); bindTabs('ageTabs', 'age', 'age');
+    /* Big Piano / Drum cards at the top: pick the instrument and jump to the gallery */
+    $('nPiano').textContent = ENTRIES.filter(e => e.inst === 'piano').length;
+    $('nDrum').textContent  = ENTRIES.filter(e => e.inst === 'drum').length;
+    $('instBig').addEventListener('click', e => {
+      const b = e.target.closest('.ibig'); if (!b) return;
+      state.inst = b.dataset.inst; state.age = 'all';
+      document.querySelectorAll('#instTabs .ftab').forEach(t => t.classList.toggle('active', t.dataset.inst === state.inst));
+      document.querySelectorAll('#ageTabs .ftab').forEach(t => t.classList.toggle('active', t.dataset.age === 'all'));
+      renderGallery();
+      $('vote-gallery').scrollIntoView({ behavior:'smooth', block:'start' });
+    });
     $('vsort').addEventListener('change', e => { state.sort = e.target.value; renderGallery(); });
     $('vsearchInput').addEventListener('input', e => { state.search = e.target.value.trim(); renderGallery(); });
 
