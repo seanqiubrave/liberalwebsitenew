@@ -6,7 +6,7 @@ insert into entries (entry_id, student_name, category) values
   ('D04', 'Wang Ying Han', 'drum_young'),
   ('D05', 'Oscar Nilsson', 'drum_young'),
   ('D06', 'Teng Yu Kang', 'drum_rising'),
-  ('D07', 'Nathaniel Chong', 'drum_rising'),
+  ('D07', 'Nathaniel Cheng', 'drum_rising'),
   ('D08', 'Vinoshini', 'drum_young'),
   ('D09', 'Reeann', 'drum_young'),
   ('D10', 'Ian Zhang Xufan', 'drum_young'),

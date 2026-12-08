@@ -304,7 +304,7 @@
     .vcard.spot{animation:spotp 1.1s var(--ea) 3;border-color:var(--or)}
 
     /* Leaderboard */
-    .lb{background:var(--s1);padding:90px 0;scroll-margin-top:110px}
+    .lb{background:var(--s1);padding:64px 0 70px;scroll-margin-top:110px}
     .lb-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;max-width:1040px;margin:0 auto}
     .lb-col{background:#fff;border-radius:var(--r-l);box-shadow:var(--sh);padding:20px;display:flex;flex-direction:column;gap:9px}
     .lb-cat{font-family:'Nunito',sans-serif;font-weight:900;font-size:16.5px;color:var(--ink);padding:2px 4px 6px}
@@ -595,6 +595,19 @@
       </div>
     </section>
 
+    <!-- ── LEADERBOARD ── -->
+    <section class="lb" id="leaderboard">
+      <div class="W">
+        <div class="sec-head sr">
+          <span class="pill-tag pt-lv">Live Rankings</span>
+          <h2>Popularity Leaderboard</h2>
+          <p>The top three in every category, updated as the votes come in.</p>
+        </div>
+        <div class="lb-grid" id="lbList"><!-- rendered by JS --></div>
+        <p class="lb-note">Final results are announced on 14 January 2027 after all votes are verified.</p>
+      </div>
+    </section>
+
     <!-- ── VOTE GALLERY ── -->
     <section class="vgal" id="vote-gallery">
       <div class="W">
@@ -640,19 +653,6 @@
           <div id="vgrid" class="vgroups"><!-- category bands + cards rendered by JS --></div>
           <p class="vempty">No performances match — try a different name or category.</p>
         </div>
-      </div>
-    </section>
-
-    <!-- ── LEADERBOARD ── -->
-    <section class="lb" id="leaderboard">
-      <div class="W">
-        <div class="sec-head sr">
-          <span class="pill-tag pt-lv">Live Rankings</span>
-          <h2>Popularity Leaderboard</h2>
-          <p>The top three in every category, updated as the votes come in.</p>
-        </div>
-        <div class="lb-grid" id="lbList"><!-- rendered by JS --></div>
-        <p class="lb-note">Final results are announced on 14 January 2027 after all votes are verified.</p>
       </div>
     </section>
 
@@ -975,7 +975,7 @@
       ["D04", "drum", "young", "Wang Ying Han", "Dancing in the Moonlight", 1],
       ["D05", "drum", "young", "Oscar Nilsson", "Zombie Rap", 1],
       ["D06", "drum", "rising", "Teng Yu Kang", "不再犹豫", 1],
-      ["D07", "drum", "rising", "Nathaniel Chong", "Sir Duke", 1],
+      ["D07", "drum", "rising", "Nathaniel Cheng", "Sir Duke", 1],
       ["D08", "drum", "young", "Vinoshini", "Blue X Until I Found You", 1],
       ["D09", "drum", "young", "Reeann", "菊花台", 1],
       ["D10", "drum", "young", "Ian Zhang Xufan", "Under The Bridge", 1],
