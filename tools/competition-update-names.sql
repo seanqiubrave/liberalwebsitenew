@@ -19,7 +19,7 @@ insert into entries (entry_id, student_name, category) values
   ('D17', 'Yu En', 'drum_young'),
   ('D18', 'Jotham Wong', 'drum_young'),
   ('D19', 'Solomon', 'drum_young'),
-  ('D20', 'Roy Wong', 'drum_young'),
+  ('D20', 'Roy Wang', 'drum_young'),
   ('D21', 'Jasper Lin', 'drum_young'),
   ('D22', 'Alex', 'drum_rising'),
   ('D23', 'Aaron Moulik', 'drum_rising'),
