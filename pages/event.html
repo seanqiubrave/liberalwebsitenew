@@ -1174,9 +1174,11 @@ $('mobCta').textContent = cta;
     }
 
     /* ═══════ Rank badges — top 3 within each category ═══════ */
+    /* Grand Artists (21+) is not ranked — every entrant gets a participation award; voting still works */
+    const RANKED = () => GROUPS.filter(g => g.age !== 'grand');
     function rankMap(){
       const m = {};
-      GROUPS.forEach(g => {
+      RANKED().forEach(g => {
         ENTRIES.filter(e => e.cat === g.key && e.total > 0).sort((a,b) => b.total - a.total).slice(0,3).forEach((e,i) => { m[e.no] = i + 1; });
       });
       return m;
@@ -1232,7 +1234,7 @@ $('mobCta').textContent = cta;
 
     /* ═══════ Leaderboard — top 3 per category ═══════ */
     function renderLB(){
-      const html = GROUPS.map(g => {
+      const html = RANKED().map(g => {
         const top = ENTRIES.filter(e => e.cat === g.key && e.total > 0).sort((a,b) => b.total - a.total).slice(0,3);
         if (!top.length) return '';
         return '<div class="lb-col"><div class="lb-cat">' + INST[g.inst].ico + ' ' + INST[g.inst].label + ' · ' + AGES[g.age].label + '<small>' + AGES[g.age].range + '</small></div>' +
