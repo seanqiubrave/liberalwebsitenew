@@ -1110,7 +1110,9 @@
       ["P95", "piano", "little", "Nate Pang", "Two Little Ducks", 1],
       ["P96", "piano", "little", "Lee Xin Ying", "Oh Suzanna", 1],
       ["P97", "piano", "young", "Kate", "Cloudy Day", 1],
-      ["P98", "piano", "young", "Samantha", "Musette", 1]
+      ["P98", "piano", "young", "Samantha", "Musette", 1],
+      ["P99", "piano", "young", "Ming Jun", "Sonata in G", 1],
+      ["P100", "piano", "young", "Ming Xiu", "Sunsets in Savannah", 1]
     ];
     const ENTRIES = RAW.filter(r => r[3]).map(r => ({ no:r[0], inst:r[1], age:r[2] || 'tbc', name:r[3], piece:r[4] || '', v:!!r[5], total:0 }));
     ENTRIES.forEach(e => { e.cat = e.inst + '_' + e.age; });
@@ -1220,8 +1222,8 @@ $('mobCta').textContent = cta;
         .map(g => {
           let list = ENTRIES.filter(e => e.cat === g.key);
           if (q) list = list.filter(e => e.no.toLowerCase().includes(q) || e.name.toLowerCase().includes(q) || e.piece.toLowerCase().includes(q));
-          if (state.sort === 'likes') list.sort((a,b) => b.total - a.total || a.no.localeCompare(b.no));
-          if (state.sort === 'entry') list.sort((a,b) => a.no.localeCompare(b.no));
+          if (state.sort === 'likes') list.sort((a,b) => b.total - a.total || a.no.localeCompare(b.no, undefined, {numeric:true}));
+          if (state.sort === 'entry') list.sort((a,b) => a.no.localeCompare(b.no, undefined, {numeric:true}));
           if (state.sort === 'name')  list.sort((a,b) => a.name.localeCompare(b.name));
           shown += list.length;
           if (!list.length) return '';

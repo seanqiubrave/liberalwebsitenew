@@ -241,11 +241,13 @@ insert into entries (entry_id, student_name, category) values
   ('P95', 'TBC', 'piano_tbc'),
   ('P96', 'TBC', 'piano_tbc'),
   ('P97', 'TBC', 'piano_tbc'),
-  ('P98', 'TBC', 'piano_tbc')
+  ('P98', 'TBC', 'piano_tbc'),
+  ('P99', 'Ming Jun', 'piano_young'),
+  ('P100', 'Ming Xiu', 'piano_young')
 on conflict (entry_id) do nothing;
 
 -- ── Handy checks ──
--- select count(*) from entries;                                   -- expect 143
+-- select count(*) from entries;                                   -- expect 145
 -- select entry_id, student_name, vote_count from entries order by vote_count desc limit 20;
 -- Lead list for the results email:
 -- select distinct email, name from voters where opt_in = true order by email;
