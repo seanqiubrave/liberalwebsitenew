@@ -97,7 +97,7 @@ revoke execute on function register_voter(text, boolean), cast_like(text), my_li
 grant  execute on function register_voter(text, boolean), cast_like(text), my_likes_today() to authenticated;
 grant  execute on function voter_email() to anon, authenticated;
 
--- ── Seed: all 143 entries (student_name / category are informational; the page reads its own list) ──
+-- ── Seed: all 146 entries (student_name / category are informational; the page reads its own list) ──
 insert into entries (entry_id, student_name, category) values
   ('D01', 'Noah', 'drum_tbc'),
   ('D02', 'Brandon Chay', 'drum_tbc'),
@@ -194,7 +194,7 @@ insert into entries (entry_id, student_name, category) values
   ('P48', 'Xuan He', 'piano_tbc'),
   ('P49', 'Hannalyn', 'piano_tbc'),
   ('P50', 'Gekki', 'piano_tbc'),
-  ('P51', 'Ensely', 'piano_tbc'),
+  ('P51', 'Ensley', 'piano_tbc'),
   ('P52', 'Luke', 'piano_tbc'),
   ('P53', 'Ethan', 'piano_tbc'),
   ('P54', 'Judy', 'piano_tbc'),
@@ -243,11 +243,12 @@ insert into entries (entry_id, student_name, category) values
   ('P97', 'TBC', 'piano_tbc'),
   ('P98', 'TBC', 'piano_tbc'),
   ('P99', 'Ming Jun', 'piano_young'),
-  ('P100', 'Ming Xiu', 'piano_young')
+  ('P100', 'Ming Xiu', 'piano_young'),
+  ('P101', 'Ellie Ong', 'piano_young')
 on conflict (entry_id) do nothing;
 
 -- ── Handy checks ──
--- select count(*) from entries;                                   -- expect 145
+-- select count(*) from entries;                                   -- expect 146
 -- select entry_id, student_name, vote_count from entries order by vote_count desc limit 20;
 -- Lead list for the results email:
 -- select distinct email, name from voters where opt_in = true order by email;

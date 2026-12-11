@@ -95,7 +95,7 @@ insert into entries (entry_id, student_name, category) values
   ('P48', 'Xuan He', 'piano_little'),
   ('P49', 'Hannalyn', 'piano_young'),
   ('P50', 'Gekki', 'piano_young'),
-  ('P51', 'Ensely', 'piano_little'),
+  ('P51', 'Ensley', 'piano_little'),
   ('P52', 'Luke', 'piano_grand'),
   ('P53', 'Ethan', 'piano_young'),
   ('P54', 'Judy', 'piano_young'),
@@ -144,5 +144,6 @@ insert into entries (entry_id, student_name, category) values
   ('P97', 'TBC', 'piano_tbc'),
   ('P98', 'TBC', 'piano_tbc'),
   ('P99', 'Ming Jun', 'piano_young'),
-  ('P100', 'Ming Xiu', 'piano_young')
+  ('P100', 'Ming Xiu', 'piano_young'),
+  ('P101', 'Ellie Ong', 'piano_young')
 on conflict (entry_id) do update set student_name = excluded.student_name, category = excluded.category;

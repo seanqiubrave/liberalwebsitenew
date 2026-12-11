@@ -1064,7 +1064,7 @@
       ["P48", "piano", "little", "Xuan He", "Douce Plainte", 1],
       ["P49", "piano", "young", "Hannalyn", "Minuet No.2 in G minor", 1],
       ["P50", "piano", "young", "Gekki", "A Song of Erin", 1],
-      ["P51", "piano", "little", "Ensely", "King for a Day", 1],
+      ["P51", "piano", "little", "Ensley", "King for a Day", 1],
       ["P52", "piano", "grand", "Luke", "城裡的月光", 1],
       ["P53", "piano", "young", "Ethan", "Tarantella Twist", 1],
       ["P54", "piano", "young", "Judy", "Five hundred miles", 1],
@@ -1112,7 +1112,8 @@
       ["P97", "piano", "young", "Kate", "Cloudy Day", 1],
       ["P98", "piano", "young", "Samantha", "Musette", 1],
       ["P99", "piano", "young", "Ming Jun", "Sonata in G", 1],
-      ["P100", "piano", "young", "Ming Xiu", "Sunsets in Savannah", 1]
+      ["P100", "piano", "young", "Ming Xiu", "Sunsets in Savannah", 1],
+      ["P101", "piano", "young", "Ellie Ong", "Sparkling Splashes & Smooth Water", 1]
     ];
     const ENTRIES = RAW.filter(r => r[3]).map(r => ({ no:r[0], inst:r[1], age:r[2] || 'tbc', name:r[3], piece:r[4] || '', v:!!r[5], total:0 }));
     ENTRIES.forEach(e => { e.cat = e.inst + '_' + e.age; });
